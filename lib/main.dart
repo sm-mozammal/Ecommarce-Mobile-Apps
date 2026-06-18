@@ -1,5 +1,5 @@
-import 'package:ecommerce_app/core/config/app.dart';
 import 'package:ecommerce_app/core/di/injection.dart';
+import 'package:ecommerce_app/core/route/app_router.dart';
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
@@ -13,7 +13,8 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: AppRouter().goRouter,
       title: 'eCommerce',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -24,7 +25,7 @@ class App extends StatelessWidget {
         fontFamily: 'Inter',
         useMaterial3: true,
       ),
-      home: const AppShell(),
+      // home: const AppShell(),
     );
   }
 }
